@@ -1,6 +1,7 @@
 import {of, Subject, tap} from "rxjs";
 import {fromArrayLike} from "rxjs/internal/observable/innerFrom";
-import {Rangea} from "./Range";
+import {Range} from "./Range";
+//import operators from RxJS
 
 var __ = 'Fill in the blank';
 
@@ -20,7 +21,7 @@ describe("", () => {
     })
 
     test("subscribe to a subject", (done: jest.DoneCallback) => {
-        var events = new Subject();
+        const events = new Subject();
         events.subscribe(function (x) {
             expect(x).toBe(__);
             done();
@@ -34,19 +35,21 @@ describe("", () => {
             observableResult = x;
         });
 
-        let eventStreamResult = __;
-        var events = new Subject();
+        let eventStreamResult = 1;
+        const events = new Subject();
         //@ts-ignore
         events.subscribe(x => eventStreamResult = x);
-        //events.next(73);
+
+        //@ts-ignore
+        events.__(73);
 
         expect(observableResult).toEqual(eventStreamResult);
         done();
     })
 
     test("events with multiples values", (done: jest.DoneCallback) => {
-        var eventStreamResult = 0;
-        var events = new Subject();
+        let eventStreamResult = 0;
+        const events = new Subject();
 
         //@ts-ignore
         events.subscribe(function (x) {
@@ -62,8 +65,8 @@ describe("", () => {
     })
 
     test("get the last event", (done: jest.DoneCallback) => {
-        var received = '';
-        var names = ['foo', 'bar'];
+        let received = '';
+        const names = ['foo', 'bar'];
         fromArrayLike(names).subscribe(function (x) {
             received = x;
         });
@@ -73,8 +76,8 @@ describe("", () => {
     })
 
     test("everything counts", () => {
-        var received = 0;
-        var numbers = [3, 4];
+        let received = 0;
+        const numbers = [3, 4];
         fromArrayLike(numbers).subscribe(function (x) {
             received += x;
         });
@@ -83,8 +86,8 @@ describe("", () => {
     })
 
     test("this is still an event stream", () => {
-        var received = 0;
-        var numbers = new Subject();
+        let received = 0;
+        let numbers = new Subject();
         numbers.subscribe(function (x) {
             // @ts-ignore
             received += x;
@@ -99,9 +102,11 @@ describe("", () => {
     test('events before you subscribe do not count', () => {
         let sum = 0;
         const numbers = new Subject();
+
         const observable = numbers.pipe(
             tap(n => { // @ts-ignore
-                sum += n; })
+                sum += n;
+            }),
         );
 
         // Emit events before subscription
@@ -123,7 +128,8 @@ describe("", () => {
         const numbers = new Subject();
         const observable = numbers.pipe(
             tap(n => { // @ts-ignore
-                sum += n; })
+                sum += n;
+            })
         );
 
         const subscription = observable.subscribe();
@@ -139,16 +145,18 @@ describe("", () => {
         numbers.next(3);
         numbers.next(4);
 
-        expect(sum).toBe(__); // Only 1 + 2 before unsubscribe
+        expect(sum).toBe(__);
     });
 
     test('all events will be received', function () {
         let received = 'Working ';
-        const numbers = Rangea.create(9, 5);
+        const numbers = Range.create(9, 5);
 
-        fromArrayLike(numbers).subscribe(function (x) { received += x; });
+        fromArrayLike(numbers).subscribe(function (x) {
+            received += x;
+        });
 
-      expect(received).toEqual(__);
+        expect(received).toEqual(__);
     });
 })
 

@@ -1,8 +1,8 @@
-export class Rangea {
-    static create (start: number, end : number) {
-        var results = [],
-            current = start,
-            step = start < end ? 1 : -1;
+export class Range {
+    static create (start: number, end : number) : number[] {
+        let results = [];
+        let current = start;
+        let step = start < end ? 1 : -1;
 
         results.push(current);
 
