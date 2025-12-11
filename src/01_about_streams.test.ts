@@ -1,7 +1,6 @@
 import {of, Subject, tap} from "rxjs";
 import {fromArrayLike} from "rxjs/internal/observable/innerFrom";
 import {Range} from "./Range";
-//import operators from RxJS
 
 var __ = 'Fill in the blank';
 
@@ -49,16 +48,16 @@ describe("", () => {
 
     test("events with multiples values", (done: jest.DoneCallback) => {
         let eventStreamResult = 0;
-        const events = new Subject();
+        const numbers = new Subject();
 
         //@ts-ignore
-        events.subscribe(function (x) {
+        numbers.subscribe(function (x) {
             // @ts-ignore
             eventStreamResult += x;
         });
 
-        events.next(10);
-        events.next(7);
+        numbers.next(10);
+        numbers.next(7);
 
         expect(eventStreamResult).toEqual(__);
         done();
@@ -85,20 +84,6 @@ describe("", () => {
         expect(received).toEqual(__);
     })
 
-    test("this is still an event stream", () => {
-        let received = 0;
-        let numbers = new Subject();
-        numbers.subscribe(function (x) {
-            // @ts-ignore
-            received += x;
-        });
-
-        numbers.next(10);
-        numbers.next(5);
-
-        expect(received).toEqual(__);
-    })
-
     test('events before you subscribe do not count', () => {
         let sum = 0;
         const numbers = new Subject();
@@ -120,7 +105,7 @@ describe("", () => {
         numbers.next(3);
         numbers.next(4);
 
-        expect(sum).toBe(__); // Only 3 + 4 after subscription
+        expect(sum).toBe(__);
     });
 
     test('events after you unsubscribe don’t count', () => {
@@ -160,7 +145,6 @@ describe("", () => {
     });
 })
 
-//
 // test('do things in the middle', function () {
 //   var status = [];
 //   var daysTilTest = Observable.from(Range.create(4, 1));
